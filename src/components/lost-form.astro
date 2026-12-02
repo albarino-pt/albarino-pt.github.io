@@ -1,0 +1,45 @@
+---
+const { item = "" } = Astro.props;
+---
+<form id="lost-form" class="mt-6 space-y-3" novalidate data-item={item}>
+  <label class="block text-sm font-medium text-neutral-700 dark:text-neutral-300" for="lf-msg">
+    Mensagem / Message
+  </label>
+  <textarea id="lf-msg" name="message" rows="4" maxlength="800" required
+    placeholder="Onde está o objeto? Where is the item?"
+    class="w-full rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-3 text-base text-neutral-900 dark:text-neutral-100"></textarea>
+  <label class="block text-sm font-medium text-neutral-700 dark:text-neutral-300" for="lf-contact">
+    O teu contacto (opcional) / Your contact (optional)
+  </label>
+  <input id="lf-contact" name="contact" type="text" maxlength="120" autocomplete="off"
+    placeholder="Telefone ou e-mail / Phone or e-mail"
+    class="w-full rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-3 text-base text-neutral-900 dark:text-neutral-100" />
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+    style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
+  <button type="submit" id="lf-btn"
+    class="w-full rounded-lg bg-neutral-900 dark:bg-neutral-100 px-4 py-3 text-base font-semibold text-white dark:text-neutral-900">
+    Enviar mensagem / Send message
+  </button>
+  <p id="lf-status" role="status" class="text-sm text-neutral-600 dark:text-neutral-400"></p>
+</form>
+<script>
+  const f = document.getElementById("lost-form") as HTMLFormElement | null;
+  if (f) {
+    const st = document.getElementById("lf-status")!, btn = document.getElementById("lf-btn") as HTMLButtonElement;
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(f);
+      const message = String(fd.get("message") || "").trim();
+      if (message.length < 3) { st.textContent = "Escreve uma mensagem. / Please write a message."; return; }
+      btn.disabled = true; st.textContent = "A enviar… / Sending…";
+      try {
+        const r = await fetch("/api/lost", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, contact: fd.get("contact"), website: fd.get("website"), item: f.dataset.item }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) { st.textContent = "✅ Enviado! Muito obrigado. / Sent! Thank you so much."; f.reset(); }
+        else if (r.status === 429) { st.textContent = "Muitas mensagens. Tenta daqui a pouco. / Too many messages, try again later."; btn.disabled = false; }
+        else { st.textContent = "Não consegui enviar. Usa o e-mail abaixo. / Could not send. Please use the e-mail below."; btn.disabled = false; }
+      } catch { st.textContent = "Sem ligação. Usa o e-mail abaixo. / No connection. Please use the e-mail below."; btn.disabled = false; }
+    });
+  }
+</script>

@@ -1,0 +1,17 @@
+---
+import LostForm from "./lost-form.astro";
+import data from "../collections/lost.json";
+const { item = "" } = Astro.props;
+const c = data.contact;
+const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/\D/g, "")}` : "";
+const btn = "flex items-center justify-center rounded-lg border border-neutral-300 dark:border-neutral-700 px-4 py-3 text-base font-semibold text-neutral-900 dark:text-neutral-100";
+const p = "text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:text-base lg:text-lg";
+---
+<div class="mt-8 grid gap-3 sm:grid-cols-3">
+  {c.phone && <a class={btn} href={`tel:${c.phone}`}>📞 Ligar / Call</a>}
+  {wa && <a class={btn} href={wa}>💬 WhatsApp</a>}
+  <a class={btn} href={`mailto:${c.email}`}>✉️ E-mail</a>
+</div>
+<h2 class="mt-10 mb-1 text-xl font-bold dark:text-neutral-200">Prefere escrever aqui? / Rather write here?</h2>
+<p class={p}>A mensagem chega-me logo ao telemóvel. / It reaches my phone right away.</p>
+<LostForm item={item} />

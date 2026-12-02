@@ -1,0 +1,18 @@
+---
+import PageHeading from "../../components/page-heading.astro";
+import LostContact from "../../components/lost-contact.astro";
+import Layout from "../../layouts/main.astro";
+import data from "../../collections/lost.json";
+const p = "text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:text-base lg:text-lg";
+---
+<Layout title="Perdidos e achados · Lost and found" noindex>
+  <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
+    <PageHeading title="Perdidos e achados" description="Encontraste um objeto meu com um código QR? Obrigado! / Found something of mine with a QR code? Thank you!" />
+    <h2 class="mt-8 mb-2 text-xl font-bold dark:text-neutral-200">E agora?</h2>
+    <p class={p}>Fala comigo o mais depressa possível, por um destes meios. Agradeço muito o tempo que gastas a ajudar-me a recuperar as minhas coisas.</p>
+    <h2 class="mt-6 mb-2 text-xl font-bold dark:text-neutral-200">What now?</h2>
+    <p class={p}>Please reach out as soon as possible by any of the options below. I really appreciate you taking the time to help me get my stuff back.</p>
+    <p class={p + " mt-4"}>(E sim, costumo tentar não perder coisas 😅 / And yeah, I usually try not to lose things.)</p>
+    <LostContact />
+  </section>
+</Layout>

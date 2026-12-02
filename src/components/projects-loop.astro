@@ -4,6 +4,11 @@ const allPosts = await getCollection("projects");
 
 const { count, prefix } = Astro.props;
 
+const MESES = {January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+function fmtPt(dateStr) {
+  const [m, d, y] = String(dateStr).split(" ");
+  return new Intl.DateTimeFormat("pt-PT", { day: "numeric", month: "long", year: "numeric" }).format(new Date(Number(y), MESES[m], parseInt(d)));
+}
 function parseDate(dateStr) {
   const [month, day, year] = dateStr.split(" ");
   return new Date(`${month} ${parseInt(day)}, ${year}`);
@@ -92,7 +97,7 @@ const postsLoop = sortedPosts.slice(0, count).map((post) => {
             <span>{post.description}</span>
           </p>
           <div class="mt-2.5 text-xs font-medium text-neutral-800 dark:text-neutral-300">
-            Posted on {post.dateFormatted}
+            Publicado a {fmtPt(post.dateFormatted)}
           </div>
         </div>
       </div>

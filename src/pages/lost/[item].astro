@@ -1,0 +1,19 @@
+---
+import PageHeading from "../../components/page-heading.astro";
+import LostContact from "../../components/lost-contact.astro";
+import Layout from "../../layouts/main.astro";
+import data from "../../collections/lost.json";
+export function getStaticPaths() {
+  return data.items.map((i) => ({ params: { item: i.slug }, props: { i } }));
+}
+const { i } = Astro.props;
+const p = "text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:text-base lg:text-lg";
+---
+<Layout title={`${i.name_pt} · Perdidos e achados`} noindex>
+  <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
+    <PageHeading title={`${i.emoji} ${i.name_pt} / ${i.name_en}`} description="Encontraste isto? Obrigado! / You found this? Thank you!" />
+    <p class={p + " mt-8"}>{i.note_pt}</p>
+    <p class={p + " mt-4"}>{i.note_en}</p>
+    <LostContact item={i.slug} />
+  </section>
+</Layout>

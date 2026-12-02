@@ -1,30 +1,30 @@
 [
 	{
 		"name": "Instagram",
-		"description": "I share project photos.",
+		"description": "Partilho fotografias dos projetos.",
 		"image": "/assets/images/socials/instagram-albarino.webp",
 		"alt": "Instagram",
 		"url": "https://www.instagram.com/albarino.pt"
 	},
 	{
-		"name": "𝕏 (formerly twitter)",
-		"description": "(Pick my brain here)",
+		"name": "𝕏 (antigo Twitter)",
+		"description": "(Espreita o que penso aqui)",
 		"image": "/assets/images/socials/twitter-albarino.webp",
-		"alt": "𝕏 (formerly twitter)",
+		"alt": "𝕏 (antigo Twitter)",
 		"url": "https://x.com/albarino_pt"
 	},
 	{
 		"name": "Facebook",
-		"description": "Another way to see me projects.",
+		"description": "Outra forma de veres os meus projetos.",
 		"image": "/assets/images/socials/facebook-albarino.webp",
 		"alt": "Facebook",
 		"url": "https://www.facebook.com/profile.php?id=61560484057174"
 	},
 	{
-		"name": "Email",
-		"description": "You can always reach out with an email.",
+		"name": "E-mail",
+		"description": "Podes sempre escrever-me por e-mail.",
 		"image": "/assets/images/socials/email.webp",
-		"alt": "Email",
+		"alt": "E-mail",
 		"url": "mailto:descobrir@albarino.pt"
 	}
 ]

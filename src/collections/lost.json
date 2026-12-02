@@ -1,0 +1,18 @@
+{
+  "contact": {
+    "email": "descobrir@albarino.pt",
+    "phone": "",
+    "whatsapp": ""
+  },
+  "items": [
+    { "slug": "chaves", "name_pt": "Chaves", "name_en": "Keys", "emoji": "🔑",
+      "note_pt": "Se encontraste estas chaves, podes deixá-las na Associação Humanitária de Bombeiros mais próxima. Agradeço muito.",
+      "note_en": "If you found these keys, you can drop them at the nearest fire station. Thank you so much." },
+    { "slug": "mochila", "name_pt": "Mochila", "name_en": "Backpack", "emoji": "🎒",
+      "note_pt": "Dentro tem material de trabalho. Não precisas de abrir nada: basta dizeres-me onde está.",
+      "note_en": "It holds work gear. No need to open anything: just tell me where it is." },
+    { "slug": "carteira", "name_pt": "Carteira", "name_en": "Wallet", "emoji": "👛",
+      "note_pt": "Tem documentos. Há gratidão (e um café) para quem a devolver.",
+      "note_en": "It has ID documents. There is gratitude (and a coffee) for whoever returns it." }
+  ]
+}
