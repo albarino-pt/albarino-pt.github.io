@@ -1,0 +1,37 @@
+---
+const { placeholder = "Procurar projeto…" } = Astro.props;
+---
+<div class="relative z-20 mt-8">
+  <label for="sf-input" class="sr-only">{placeholder}</label>
+  <input id="sf-input" type="search" autocomplete="off" enterkeyhint="search" placeholder={placeholder}
+    class="w-full rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 py-3 text-base text-neutral-900 dark:text-neutral-100" />
+  <p id="sf-count" role="status" aria-live="polite" class="mt-2 text-sm text-neutral-600 dark:text-neutral-400"></p>
+  <p id="sf-empty" hidden class="mt-6 text-center text-neutral-600 dark:text-neutral-400">Nenhum projeto encontrado. Tenta outra palavra.</p>
+</div>
+<script>
+  const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const input = document.getElementById("sf-input") as HTMLInputElement | null;
+  if (input) {
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-card]")];
+    const count = document.getElementById("sf-count")!, empty = document.getElementById("sf-empty")!;
+    const total = cards.length;
+    const run = () => {
+      const terms = norm(input.value).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const c of cards) {
+        const hay = norm(c.dataset.search || c.textContent || "");
+        const ok = terms.every((t) => hay.includes(t));
+        c.hidden = !ok; c.style.display = ok ? "" : "none";
+        if (ok) shown++;
+      }
+      empty.hidden = shown !== 0;
+      count.textContent = terms.length ? `${shown} de ${total} projetos` : "";
+      const u = new URL(location.href);
+      terms.length ? u.searchParams.set("q", input.value.trim()) : u.searchParams.delete("q");
+      history.replaceState(null, "", u);
+    };
+    input.addEventListener("input", run);
+    const q = new URL(location.href).searchParams.get("q");
+    if (q) { input.value = q; run(); }
+  }
+</script>

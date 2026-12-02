@@ -2,14 +2,25 @@
 import { getCollection } from "astro:content";
 const allPosts = await getCollection("projects");
 
-const { count } = Astro.props;
+const { count, prefix } = Astro.props;
 
+const MESES = {January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+function fmtPt(dateStr) {
+  const [m, d, y] = String(dateStr).split(" ");
+  return new Intl.DateTimeFormat("pt-PT", { day: "numeric", month: "long", year: "numeric" }).format(new Date(Number(y), MESES[m], parseInt(d)));
+}
 function parseDate(dateStr) {
   const [month, day, year] = dateStr.split(" ");
   return new Date(`${month} ${parseInt(day)}, ${year}`);
 }
 
-const sortedPosts = allPosts
+const filteredPosts = prefix
+  ? allPosts.filter((post) =>
+      post.slug.toLowerCase().startsWith(prefix.toLowerCase()),
+    )
+  : allPosts;
+
+const sortedPosts = filteredPosts
   .map((post) => ({
     ...post,
     date: parseDate(post.data.dateFormatted),
@@ -20,6 +31,7 @@ const postsLoop = sortedPosts.slice(0, count).map((post) => {
   return {
     ...(post.data || {}),
     link: `/projects/${post.slug}`,
+    body: (post.body || "").replace(/!\[[^\]]*\]\([^)]*\)|<[^>]+>|[#*_`\[\]()]/g, " ").replace(/\s+/g, " ").slice(0, 1500),
   };
 });
 ---
@@ -29,6 +41,8 @@ const postsLoop = sortedPosts.slice(0, count).map((post) => {
     return (
       <div
         class="relative border border-transparent border-dashed cursor-pointer p-4 group rounded-2xl"
+        data-card
+        data-search={`${post.title} ${post.description} ${post.body}`}
         onclick={`location.href = '${post.link}'`}
       >
         <div class="absolute inset-0 z-20 w-full h-full duration-300 ease-out bg-white border border-dashed dark:bg-neutral-950 rounded-2xl border-neutral-300 dark:border-neutral-600 group-hover:-translate-x-1 group-hover:-translate-y-1" />
@@ -86,7 +100,7 @@ const postsLoop = sortedPosts.slice(0, count).map((post) => {
             <span>{post.description}</span>
           </p>
           <div class="mt-2.5 text-xs font-medium text-neutral-800 dark:text-neutral-300">
-            Posted on {post.dateFormatted}
+            Publicado a {fmtPt(post.dateFormatted)}
           </div>
         </div>
       </div>

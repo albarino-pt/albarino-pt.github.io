@@ -1,0 +1,15 @@
+---
+import { icons, iconStroke } from "../../lib/icons";
+interface Props { name: string; size?: number | string; class?: string; label?: string; stroke?: number }
+const { name, size = "1em", class: cls = "", label, stroke } = Astro.props;
+const inner = icons[name] ?? icons["package"];
+const sw = stroke ?? iconStroke(size);
+---
+<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  style="fill:none" stroke-width={sw} stroke-linecap="round" stroke-linejoin="round" class={`tabler-icon inline-block align-middle shrink-0 ${cls}`}
+  aria-hidden={label ? undefined : "true"} role={label ? "img" : undefined} aria-label={label} set:html={inner} />
+
+<style is:global>
+  /* o site tem uma regra global "path { fill: currentcolor }"; os ícones Tabler (contorno) não podem ter preenchimento */
+  svg.tabler-icon, svg.tabler-icon * { fill: none !important; }
+</style>

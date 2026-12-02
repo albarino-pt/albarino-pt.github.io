@@ -1,23 +1,27 @@
 [
 	{
-		"name": "Home",
+		"name": "Início",
 		"url": "/"
 	},
 	{
-		"name": "Projects",
+		"name": "Projetos",
 		"url": "/projects"
 	},
 	{
+		"name": "Portefólio",
+		"url": "/portfolio"
+	},
+	{
 		
-		"name": "Updates",
+		"name": "Atualizações",
 		"url": "/updates"
 	},
 	{
-		"name": "About",
+		"name": "Sobre",
 		"url": "/about"
 	},
 	{
-		"name": "Socials",
+		"name": "Redes",
 		"url": "/socials"
 	}
 ]

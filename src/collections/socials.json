@@ -1,42 +1,42 @@
 [
 	{
 		"name": "Instagram",
-		"description": "Sometimes I share photos.",
+		"description": "Às vezes partilho fotografias.",
 		"image": "/assets/images/socials/instagram.webp",
 		"alt": "Instagram",
 		"url": "https://www.instagram.com/the_kanlord"
 	},
 	{
-		"name": "𝕏 (formerly twitter)",
-		"description": "(Pick my brain here)",
+		"name": "𝕏 (antigo Twitter)",
+		"description": "(Espreita o que penso aqui)",
 		"image": "/assets/images/socials/twitter.webp",
-		"alt": "𝕏 (formerly twitter)",
+		"alt": "𝕏 (antigo Twitter)",
 		"url": "https://x.com/the_kanlord"
 	},
 	{
 		"name": "Facebook",
-		"description": "Who still uses facebook?",
+		"description": "Quem é que ainda usa o Facebook?",
 		"image": "/assets/images/socials/facebook.webp",
 		"alt": "Facebook",
 		"url": "https://www.facebook.com/TheKanLord/"
 	},
 	{
 		"name": "Snapchat",
-		"description": "What am I doing?",
+		"description": "O que é que estou a fazer?",
 		"image": "/assets/images/socials/snapchat.webp",
 		"alt": "Snapchat",
 		"url": "https://www.snapchat.com/add/kanlord"
 	},
 	{
 		"name": "LinkedIn",
-		"description": "My professional side.",
+		"description": "O meu lado profissional.",
 		"image": "/assets/images/socials/linkedin.webp",
 		"alt": "LinkedIn",
 		"url": "https://www.linkedin.com/in/francisco-albarino/"
 	},
 	{
 		"name": "Github",
-		"description": "Don't forget to \"CTRL+S\"",
+		"description": "Não te esqueças do «CTRL+S»",
 		"image": "/assets/images/socials/Github.webp",
 		"alt": "Github",
 		"url": "https://github.com/albarino-pt"

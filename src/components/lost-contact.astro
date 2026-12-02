@@ -1,0 +1,12 @@
+---
+import Icon from "./ui/Icon.astro";
+import data from "../collections/lost.json";
+const c = data.contact;
+const wa = c.whatsapp ? `https://wa.me/${c.whatsapp.replace(/\D/g, "")}` : "";
+const btn = "flex items-center justify-center gap-2 rounded-lg border border-neutral-300 dark:border-neutral-700 px-4 py-3 text-base font-semibold text-neutral-900 dark:text-neutral-100";
+---
+<div class="mt-6 grid gap-3 sm:grid-cols-3">
+  {c.phone && <a class={btn} href={`tel:${c.phone}`}><Icon name="phone" size={20} /> <span data-l="pt">Ligar</span><span data-l="en">Call</span></a>}
+  {wa && <a class={btn} href={wa}><Icon name="brand-whatsapp" size={20} /> WhatsApp</a>}
+  <a class={btn} href={`mailto:${c.email}`}><Icon name="mail" size={20} /> <span data-l="pt">E-mail</span><span data-l="en">E-mail</span></a>
+</div>

@@ -6,6 +6,6 @@ import tailwind from "@astrojs/tailwind";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://albarino-pt.github.io',
-  integrations: [mdx(), sitemap(), tailwind()]
+  site: 'https://albarino.pt',
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/lost') }), tailwind()]
 });

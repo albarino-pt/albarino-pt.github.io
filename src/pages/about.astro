@@ -1,47 +1,97 @@
 ---
 import experiences from "../collections/experiences.json";
-import AboutExperience from "../components/about-experience.astro";
+import AboutExperiência from "../components/about-experience.astro";
 import PageHeading from "../components/page-heading.astro";
 import Layout from "../layouts/main.astro";
+
+const skills = {
+  "Web e software": ["Astro", "Tailwind CSS", "TypeScript", "Node.js", "Linux"],
+  "Eletrónica e hardware": ["Arduino", "PCB Design", "KiCad", "Raspberry Pi"],
+  "Ferramentas e infraestrutura": ["Docker", "Git", "Proxmox", "Self-hosting", "Hermes", "Claude"],
+};
+
+const legend = [
+  { label: "Emergência", dot: "bg-red-500" },
+  { label: "Maker", dot: "bg-teal-500" },
+  { label: "Robótica", dot: "bg-neutral-500 dark:bg-neutral-400" },
+];
 ---
 
-<Layout title="About Me">
+<Layout title="Sobre mim">
   <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
     <PageHeading
-      title="About Me"
-      description="Hello 👋 I'm a maker from Coimbra, Portugal. I'm love making new projects and learning new skills."
+      title="Sobre mim"
+      description="Olá! Sou maker e vivo em Coimbra, Portugal. Adoro criar projetos novos e aprender algo novo todos os dias."
     />
 
     <img
       src="/assets/images/about.webp"
-      alt="Profile picture of me (Francisco Albarino)"
+      alt="Fotografia de perfil do Francisco Albarino"
       class="relative z-30 w-full my-10 rounded-xl"
       style="height: auto;"
     />
 
-    <h2 class="mb-2 text-2xl font-bold dark:text-neutral-200">Short Bio</h2>
+    <h2 class="mb-2 text-2xl font-bold dark:text-neutral-200">Breve biografia</h2>
     <p
       class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg"
     >
-      Learning from trial and error. Teaching my self new skills every day.
+      Aprendo por tentativa e erro e ensino-me novas competências todos os dias. Divido o meu tempo entre atender emergências como bombeiro voluntário, projetar eletrónica e robótica na oficina e construir software para a web.
     </p>
 
     <h2
       class="mt-5 mb-2 text-2xl font-bold lg:mt-10 sm:mt-6 dark:text-neutral-200"
     >
-      Experience
+      Competências
     </h2>
+    <div class="space-y-4">
+      {
+        Object.entries(skills).map(([group, items]) => (
+          <div>
+            <p class="mb-2 text-xs font-semibold tracking-widest uppercase text-neutral-400 dark:text-neutral-500">
+              {group}
+            </p>
+            <div class="flex flex-wrap gap-2">
+              {items.map((item) => (
+                <span class="px-3 py-1 text-xs font-medium border rounded-full text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-900">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2
+      class="mt-5 mb-2 text-2xl font-bold lg:mt-10 sm:mt-6 dark:text-neutral-200"
+    >
+      Experiência
+    </h2>
+    <div class="flex flex-wrap items-center gap-4 mb-4">
+      {
+        legend.map((item) => (
+          <div class="flex items-center gap-1.5">
+            <span class={`w-2 h-2 rounded-full ${item.dot}`} />
+            <span class="text-xs text-neutral-500 dark:text-neutral-400">
+              {item.label}
+            </span>
+          </div>
+        ))
+      }
+    </div>
     <div class="px-5 py-10">
       {
         experiences.map((experience) => {
           return (
             <div class="pb-10 border-l border-gray-200 last:border-l-0 dark:border-neutral-700">
-              <AboutExperience
+              <AboutExperiência
                 dates={experience.dates}
                 role={experience.role}
                 company={experience.company}
                 description={experience.description}
                 logo={experience.logo}
+                icon={experience.icon}
+                category={experience.category}
               />
             </div>
           );
@@ -52,19 +102,19 @@ import Layout from "../layouts/main.astro";
     <h2
       class="mt-5 mb-2 text-2xl font-bold lg:mt-10 sm:mt-6 dark:text-neutral-200"
     >
-      Let's Connect!
+      Vamos falar!
     </h2>
     <p
       class="text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:leading-7 lg:leading-8 sm:text-base lg:text-lg"
     >
-      If you want to stay up to date with my work be sure to <a
+      Se quiseres acompanhar o meu trabalho, <a
         href="https://www.instagram.com/the_kanlord"
         target="_blank"
-        class="text-neutral-300 underline">follow me on instagram</a
-      >, or you can send me an <a
+        class="text-neutral-300 underline">segue-me no Instagram</a
+      >, ou envia-me um <a
         href="mailto:descobrir@albarino.pt"
-        class="text-neutral-300 underline">email</a
-      > and I'll be sure to get back to you.
+        class="text-neutral-300 underline">e-mail</a
+      > e eu respondo-te.
     </p>
   </section>
 </Layout>

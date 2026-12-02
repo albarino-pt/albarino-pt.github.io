@@ -1,37 +1,37 @@
 [
 	{
 		"name": "TeamViewer",
-		"description": "The Remote Connectivity Software",
+		"description": "Software de ligação remota",
 		"image": "/assets/images/helplinks/teamviewer.webp",
-        "alt": "TeamViewer — The Remote Connectivity Software",
+		"alt": "TeamViewer — Software de ligação remota",
 		"url": "https://teamviewer.com/pt/download/windows/"
 	},
 	{
 		"name": "Anydesk",
-		"description": "The Fast Remote Desktop Application",
+		"description": "Aplicação rápida de ambiente de trabalho remoto",
 		"image": "/assets/images/helplinks/anydesk.webp",
-        "alt": "AnyDesk: The Fast Remote Desktop Application",
+		"alt": "AnyDesk: Aplicação rápida de ambiente de trabalho remoto",
 		"url": "https://anydesk.com/pt/downloads/windows"
 	},
 	{
 		"name": "TightVNC",
-		"description": "VNC-Compatible Free Remote Desktop Software",
+		"description": "Software gratuito de ambiente de trabalho remoto, compatível com VNC",
 		"image": "/assets/images/helplinks/tightvnc.webp",
-        "alt": "TightVNC — VNC-Compatible Free Remote Desktop Software",
+		"alt": "TightVNC — Software gratuito de ambiente de trabalho remoto, compatível com VNC",
 		"url": "https://www.tightvnc.com/download.php"
 	},
 	{
 		"name": "Ninite",
-		"description": "Install and Update All Your Programs at Once",
+		"description": "Instala e atualiza todos os teus programas de uma só vez",
 		"image": "/assets/images/helplinks/ninite.webp",
-        "alt": "Ninite — Install and Update All Your Programs at Once",
+		"alt": "Ninite — Instala e atualiza todos os teus programas de uma só vez",
 		"url": "https://ninite.com/"
 	},
 	{
 		"name": "Advanced IP Scanner",
-		"description": "Scan a network in seconds",
+		"description": "Analisa uma rede em segundos",
 		"image": "/assets/images/helplinks/IP Scanner.webp",
-        "alt": "Advanced IP Scanner — Scan a network in seconds",
+		"alt": "Advanced IP Scanner — Analisa uma rede em segundos",
 		"url": "https://www.advanced-ip-scanner.com/"
 	}
 ]

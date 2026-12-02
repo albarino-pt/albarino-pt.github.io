@@ -1,0 +1,44 @@
+---
+const { code = "" } = Astro.props;
+const lbl = "block text-sm font-medium text-neutral-700 dark:text-neutral-300";
+const field = "w-full rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-3 text-base text-neutral-900 dark:text-neutral-100";
+---
+<form id="lost-form" class="mt-6 space-y-3" novalidate data-code={code}>
+  <label class={lbl} for="lf-msg"><span data-l="pt">Mensagem</span><span data-l="en">Message</span></label>
+  <textarea id="lf-msg" name="message" rows="4" maxlength="800" required
+    data-ph-pt="Onde está o objeto?" data-ph-en="Where is the item?" class={field}></textarea>
+  <label class={lbl} for="lf-contact"><span data-l="pt">O teu contacto (opcional)</span><span data-l="en">Your contact (optional)</span></label>
+  <input id="lf-contact" name="contact" type="text" maxlength="120" autocomplete="off"
+    data-ph-pt="Telefone ou e-mail" data-ph-en="Phone or e-mail" class={field} />
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
+  <button type="submit" id="lf-btn" class="w-full rounded-lg bg-neutral-900 dark:bg-neutral-100 px-4 py-3 text-base font-semibold text-white dark:text-neutral-900">
+    <span data-l="pt">Enviar mensagem</span><span data-l="en">Send message</span>
+  </button>
+  <p id="lf-status" role="status" class="text-sm text-neutral-600 dark:text-neutral-400"></p>
+</form>
+<script>
+  const T = {
+    pt: { short: "Escreve uma mensagem.", sending: "A enviar…", ok: "Enviado! Muito obrigado.", many: "Muitas mensagens. Tenta daqui a pouco.", fail: "Não consegui enviar. Usa o e-mail acima.", offline: "Sem ligação. Usa o e-mail acima." },
+    en: { short: "Please write a message.", sending: "Sending…", ok: "Sent! Thank you so much.", many: "Too many messages, try again later.", fail: "Could not send. Please use the e-mail above.", offline: "No connection. Please use the e-mail above." },
+  } as const;
+  const lang = () => (document.documentElement.dataset.lostLang === "en" ? "en" : "pt");
+  const f = document.getElementById("lost-form") as HTMLFormElement | null;
+  if (f) {
+    const st = document.getElementById("lf-status")!, btn = document.getElementById("lf-btn") as HTMLButtonElement;
+    const setPh = () => f.querySelectorAll<HTMLElement>("[data-ph-pt]").forEach((e) => e.setAttribute("placeholder", e.getAttribute("data-ph-" + lang()) || ""));
+    setPh(); document.addEventListener("lostlang", setPh);
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const t = T[lang()], fd = new FormData(f), message = String(fd.get("message") || "").trim();
+      if (message.length < 3) { st.textContent = t.short; return; }
+      btn.disabled = true; st.textContent = t.sending;
+      try {
+        const r = await fetch("/api/lost", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, contact: fd.get("contact"), website: fd.get("website"), code: f.dataset.code }) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) { st.textContent = t.ok; f.reset(); }
+        else { st.textContent = r.status === 429 ? t.many : t.fail; btn.disabled = false; }
+      } catch { st.textContent = t.offline; btn.disabled = false; }
+    });
+  }
+</script>

@@ -1,37 +1,58 @@
 [
 	{
-		"dates": "21 - 23 June, 2019", 
-		"role": "Team Captain",
-		"company": "European RoboCupJunior Championship 2019  - Hannover, Germany",
-		"description": "Rescue Maze",
+		"dates": "2020 — Atualidade",
+		"role": "Bombeiro e socorrista de emergência",
+		"company": "Bombeiros Voluntários — Coimbra, Portugal",
+		"description": "Bombeiro voluntário no ativo. Emergência pré-hospitalar, combate a incêndios e salvamento técnico.",
+		"category": "emergency",
+		"icon": "flame"
+	},
+	{
+		"dates": "2020 — Atualidade",
+		"role": "Maker e programador independente",
+		"company": "Albarino Lab — Trabalhador independente",
+		"description": "Projetos de eletrónica, PCBs à medida, sistemas com Arduino e soluções web para clientes e para investigação própria.",
+		"category": "maker",
+		"icon": "tools"
+	},
+	{
+		"dates": "21 a 23 de junho de 2019",
+		"role": "Capitão de equipa",
+		"company": "Campeonato Europeu RoboCupJunior 2019 — Hanôver, Alemanha",
+		"description": "Rescue Maze. Representei Portugal no campeonato europeu com um robô de resgate autónomo construído por mim.",
+		"category": "robotics",
 		"logo": "/assets/images/experiences/FER2019.webp"
 	},
 	{
-		"dates": "24 - 28 April, 2019", 
-		"role": "Team Captain",
-		"company": "Festival Nacional de Robótica 2019 - Gondomar, Portugal",
-		"description": "Rescue Maze",
+		"dates": "24 a 28 de abril de 2019",
+		"role": "Capitão de equipa",
+		"company": "Festival Nacional de Robótica 2019 — Gondomar, Portugal",
+		"description": "Rescue Maze. Apuramento nacional para o campeonato europeu.",
+		"category": "robotics",
 		"logo": "/assets/images/experiences/FNR2019.webp"
 	},
 	{
-		"dates": "2018", 
-		"role": "Competitor",
-		"company": "Municipal Entrepreneurship Competition - Figueira da Foz",
-		"description": "Rescue Rover Project",
+		"dates": "2018",
+		"role": "Participante",
+		"company": "Concurso Municipal de Empreendedorismo — Figueira da Foz",
+		"description": "Projeto Rescue Rover. Apresentei a um júri o conceito de um rover autónomo.",
+		"category": "robotics",
 		"logo": "/assets/images/experiences/CMIN.webp"
 	},
 	{
-		"dates": "29 May - 1 June, 2018",
-		"role": "Team Captain",
-		"company": "European RoboCupJunior Championship 2018 - Montesilvano, Italy",
-		"description": "Rescue Maze",
+		"dates": "29 de maio a 1 de junho de 2018",
+		"role": "Capitão de equipa",
+		"company": "Campeonato Europeu RoboCupJunior 2018 — Montesilvano, Itália",
+		"description": "Rescue Maze. Primeira competição internacional, com o sistema completo do robô construído de raiz.",
+		"category": "robotics",
 		"logo": "/assets/images/experiences/FER2018.webp"
 	},
 	{
-		"dates": "25 - 29 April, 2018",
-		"role": "Team Captain",
-		"company": "Festival Nacional de Robótica 2018 - Torres Vedras, Portugal",
-		"description": "Rescue Maze",
+		"dates": "25 a 29 de abril de 2018",
+		"role": "Capitão de equipa",
+		"company": "Festival Nacional de Robótica 2018 — Torres Vedras, Portugal",
+		"description": "Rescue Maze.",
+		"category": "robotics",
 		"logo": "/assets/images/experiences/FNR2018.webp"
 	}
 ]
