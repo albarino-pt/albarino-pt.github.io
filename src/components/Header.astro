@@ -4,7 +4,7 @@ import Logo from "../components/logo.astro";
 import FloatingButton from "../components/FloatingButton.astro";
 ---
 
-<FloatingButton />
+{!Astro.url.pathname.startsWith("/lost") && <FloatingButton />}
 
 <!-- This is an invisible div with relative position so that it takes up the height of the menu (because menu is absolute/fixed) -->
 <div class="relative w-full h-20 opacity-0 pointer-events-none"></div>
