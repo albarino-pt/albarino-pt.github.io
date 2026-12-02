@@ -7,7 +7,7 @@ import Icon from "../components/ui/Icon.astro";
 import Layout from "../layouts/main.astro";
 
 const heroIcons = ["ruler-2", "rocket", "tool", "flame", "robot", "sparkles", "bulb", "world", "device-laptop", "flask", "satellite", "bolt", "cpu", "mood-smile"];
-const randomIcon = heroIcons[Math.floor(Math.random() * heroIcons.length)];
+
 ---
 
 <Layout title="Albarino">
@@ -86,7 +86,18 @@ const randomIcon = heroIcons[Math.floor(Math.random() * heroIcons.length)];
             >
               <span
                 class="flex items-center justify-center w-full h-full bg-white border border-dashed rounded-full dark:bg-neutral-950 border-neutral-300 dark:border-neutral-700"
-                ><Icon name={randomIcon} size={32} /></span
+                >
+                  <span id="hero-icons" class="contents">
+                    {heroIcons.map((n, i) => <span data-hi={n} class="contents" hidden={i !== 0}><Icon name={n} size={32} /></span>)}
+                  </span>
+                  <script is:inline>
+                    (function () {
+                      var a = document.querySelectorAll("#hero-icons [data-hi]");
+                      var k = Math.floor(Math.random() * a.length);
+                      for (var i = 0; i < a.length; i++) a[i].hidden = i !== k;
+                    })();
+                  </script>
+                </span
               >
             </span>
           </div>
