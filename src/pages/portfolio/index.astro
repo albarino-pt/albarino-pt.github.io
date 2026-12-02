@@ -1,6 +1,7 @@
 ---
 import PageHeading from "../../components/page-heading.astro";
 import PostsLoop from "../../components/projects-loop.astro";
+import SearchFilter from "../../components/search-filter.astro";
 import Layout from "../../layouts/main.astro";
 ---
 
@@ -10,6 +11,8 @@ import Layout from "../../layouts/main.astro";
       title="Portefólio"
       description="Uma seleção do trabalho de desenvolvimento web que fiz: aplicações completas, sites de empresas e plataformas para clientes. Feito com ferramentas modernas e alojado por mim, quando faz sentido."
     />
+
+    <SearchFilter placeholder="Procurar no portefólio…" />
 
     <div
       class="z-50 grid items-stretch w-full grid-cols-1 my-8 gap-7 sm:gap-5 sm:grid-cols-2"

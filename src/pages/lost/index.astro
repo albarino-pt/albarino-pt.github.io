@@ -1,18 +1,76 @@
 ---
 import PageHeading from "../../components/page-heading.astro";
 import LostContact from "../../components/lost-contact.astro";
+import LostForm from "../../components/lost-form.astro";
 import Layout from "../../layouts/main.astro";
-import data from "../../collections/lost.json";
 const p = "text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:text-base lg:text-lg";
 ---
 <Layout title="Perdidos e achados · Lost and found" noindex>
   <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
-    <PageHeading title="Perdidos e achados" description="Encontraste um objeto meu com um código QR? Obrigado! / Found something of mine with a QR code? Thank you!" />
-    <h2 class="mt-8 mb-2 text-xl font-bold dark:text-neutral-200">E agora?</h2>
-    <p class={p}>Fala comigo o mais depressa possível, por um destes meios. Agradeço muito o tempo que gastas a ajudar-me a recuperar as minhas coisas.</p>
-    <h2 class="mt-6 mb-2 text-xl font-bold dark:text-neutral-200">What now?</h2>
-    <p class={p}>Please reach out as soon as possible by any of the options below. I really appreciate you taking the time to help me get my stuff back.</p>
-    <p class={p + " mt-4"}>(E sim, costumo tentar não perder coisas 😅 / And yeah, I usually try not to lose things.)</p>
-    <LostContact />
+    <PageHeading title="Perdidos e achados" description="Encontraste um objeto meu? Obrigado! / Found something of mine? Thank you!" />
+
+    <!-- 1) pedir o código (quando não veio no QR) -->
+    <div id="step-code" class="mt-8">
+      <label for="code-input" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">
+        Escreve o código da etiqueta / Type the code on the label
+      </label>
+      <form id="code-form" class="mt-2 flex gap-2">
+        <input id="code-input" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="9"
+          placeholder="K7M-4QX"
+          class="min-w-0 flex-1 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 py-3 text-xl font-mono uppercase tracking-widest text-neutral-900 dark:text-neutral-100" />
+        <button type="submit" class="rounded-lg bg-neutral-900 dark:bg-neutral-100 px-5 py-3 text-base font-semibold text-white dark:text-neutral-900">Ver</button>
+      </form>
+      <p class={p + " mt-3"}>Ou aponta a câmara ao código QR. / Or scan the QR code.</p>
+    </div>
+
+    <!-- 2) resultado -->
+    <div id="result" hidden class="mt-8 rounded-xl border border-neutral-300 dark:border-neutral-700 p-5">
+      <p id="r-emoji" class="text-4xl"></p>
+      <h2 id="r-name" class="mt-2 text-2xl font-bold text-neutral-900 dark:text-neutral-100"></h2>
+      <p id="r-code" class="mt-1 font-mono tracking-widest text-neutral-500"></p>
+      <p id="r-note" class={p + " mt-3"}></p>
+    </div>
+    <div id="notfound" hidden class="mt-8 rounded-xl border border-neutral-300 dark:border-neutral-700 p-5">
+      <p class={p}>Não encontrei esse código. Confirma as letras e os números. Podes deixar uma mensagem na mesma, e eu vejo o que é.</p>
+      <p class={p + " mt-2"}>Code not found. Please check it. You can still leave a message and I will find out what it is.</p>
+    </div>
+
+    <!-- 3) contacto (sempre disponível) -->
+    <div id="contact-area" class="mt-8">
+      <h2 class="text-xl font-bold dark:text-neutral-200">E agora? / What now?</h2>
+      <p class={p + " mt-2"}>Fala comigo o mais depressa possível. Agradeço muito a tua ajuda. / Please reach out as soon as possible. Thank you so much for helping.</p>
+      <LostContact />
+      <h2 class="mt-8 mb-1 text-xl font-bold dark:text-neutral-200">Prefere escrever aqui? / Rather write here?</h2>
+      <p class={p}>A mensagem chega-me logo ao telemóvel. / It reaches my phone right away.</p>
+      <LostForm />
+    </div>
   </section>
 </Layout>
+
+<script>
+  const $ = (id: string) => document.getElementById(id)!;
+  const norm = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  const pretty = (c: string) => (c.length === 6 ? c.slice(0, 3) + "-" + c.slice(3) : c);
+  async function lookup(raw: string) {
+    const code = norm(raw);
+    if (code.length < 4) return;
+    const form = document.getElementById("lost-form") as HTMLFormElement | null;
+    if (form) form.dataset.code = code;
+    $("result").hidden = true; $("notfound").hidden = true;
+    try {
+      const r = await fetch("/api/lost/item?c=" + encodeURIComponent(code));
+      const j = await r.json();
+      if (j.found) {
+        $("r-emoji").textContent = j.emoji; $("r-name").textContent = j.name;
+        $("r-code").textContent = pretty(j.code); $("r-note").textContent = j.note || "";
+        $("result").hidden = false; $("step-code").hidden = true;
+      } else { $("notfound").hidden = false; }
+    } catch { $("notfound").hidden = false; }
+    const u = new URL(location.href); u.searchParams.set("c", code); history.replaceState(null, "", u);
+  }
+  const input = $("code-input") as HTMLInputElement;
+  input.addEventListener("input", () => { const v = norm(input.value); input.value = pretty(v); });
+  $("code-form").addEventListener("submit", (e) => { e.preventDefault(); lookup(input.value); });
+  const c = new URL(location.href).searchParams.get("c");
+  if (c) { input.value = pretty(norm(c)); lookup(c); }
+</script>

@@ -1,7 +1,7 @@
 ---
-const { item = "" } = Astro.props;
+const { code = "" } = Astro.props;
 ---
-<form id="lost-form" class="mt-6 space-y-3" novalidate data-item={item}>
+<form id="lost-form" class="mt-6 space-y-3" novalidate data-code={code}>
   <label class="block text-sm font-medium text-neutral-700 dark:text-neutral-300" for="lf-msg">
     Mensagem / Message
   </label>
@@ -24,6 +24,7 @@ const { item = "" } = Astro.props;
 </form>
 <script>
   const f = document.getElementById("lost-form") as HTMLFormElement | null;
+  (window as any).__lostForm = f;
   if (f) {
     const st = document.getElementById("lf-status")!, btn = document.getElementById("lf-btn") as HTMLButtonElement;
     f.addEventListener("submit", async (e) => {
@@ -34,7 +35,7 @@ const { item = "" } = Astro.props;
       btn.disabled = true; st.textContent = "A enviar… / Sending…";
       try {
         const r = await fetch("/api/lost", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message, contact: fd.get("contact"), website: fd.get("website"), item: f.dataset.item }) });
+          body: JSON.stringify({ message, contact: fd.get("contact"), website: fd.get("website"), code: f.dataset.code }) });
         const j = await r.json().catch(() => ({}));
         if (r.ok && j.ok) { st.textContent = "✅ Enviado! Muito obrigado. / Sent! Thank you so much."; f.reset(); }
         else if (r.status === 429) { st.textContent = "Muitas mensagens. Tenta daqui a pouco. / Too many messages, try again later."; btn.disabled = false; }
