@@ -12,7 +12,6 @@
 		"url": "/portfolio"
 	},
 	{
-		
 		"name": "Atualizações",
 		"url": "/updates"
 	},
@@ -23,5 +22,13 @@
 	{
 		"name": "Redes",
 		"url": "/socials"
+	},
+	{
+		"name": "Homelab",
+		"url": "/homelab"
+	},
+	{
+		"name": "Contacto",
+		"url": "/contact"
 	}
 ]

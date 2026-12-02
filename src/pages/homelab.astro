@@ -1,0 +1,38 @@
+---
+import PageHeading from "../components/page-heading.astro";
+import Layout from "../layouts/main.astro";
+const stack = [
+  { name: "Proxmox VE", role: "Corre as máquinas virtuais em três servidores físicos, ligados à rede lá de casa." },
+  { name: "Docker", role: "Contentores para os serviços: Supabase, Portainer, Seafile e outros." },
+  { name: "Caddy", role: "Servidor web leve. É ele que serve este site, numa VM só para isso." },
+  { name: "Cloudflare Tunnel", role: "Põe os serviços na internet com HTTPS automático, sem abrir portas no router." },
+  { name: "NetBird", role: "Rede privada entre as máquinas e os meus dispositivos, para administrar e testar sem expor nada." },
+  { name: "Plausible", role: "Estatísticas de visitas, sem cookies e alojadas por mim." },
+  { name: "PM2", role: "Mantém as aplicações Node a correr, e volta a arrancá-las se falharem ou se a máquina reiniciar." },
+];
+---
+<Layout title="Homelab">
+  <section class="relative z-20 max-w-3xl mx-auto my-12 px-7 lg:px-0">
+    <PageHeading
+      title="Homelab"
+      description="Uma vista rápida da infraestrutura própria que está por trás deste site e dos meus outros projetos."
+    />
+    <p class="mt-8 text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:text-base lg:text-lg">
+      Tenho um pequeno laboratório em casa, com vários servidores Proxmox. Aloja este site, aplicações
+      que construí e ferramentas internas. Monto-o e mantenho-o por gosto, e porque gosto de saber
+      como funciona a minha infraestrutura de ponta a ponta.
+    </p>
+    <h2 class="mt-10 text-xl font-bold text-neutral-900 dark:text-neutral-100">O que uso</h2>
+    <div class="grid gap-4 mt-5 sm:grid-cols-2">
+      {stack.map((i) => (
+        <div class="p-4 border rounded-lg border-neutral-200 dark:border-neutral-800">
+          <p class="font-semibold text-neutral-900 dark:text-neutral-100">{i.name}</p>
+          <p class="mt-1 text-sm leading-6 text-neutral-600 dark:text-neutral-400">{i.role}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-10 text-sm text-neutral-500 dark:text-neutral-400">
+      Revisto em dezembro de 2026. Esta página é atualizada à mão e não mostra o estado em tempo real.
+    </p>
+  </section>
+</Layout>
