@@ -3,25 +3,11 @@ import Button from "../components/button.astro";
 import Projects from "../components/home/projects.astro";
 import Separator from "../components/home/separator.astro";
 import Updates from "../components/home/updates.astro";
+import Icon from "../components/ui/Icon.astro";
 import Layout from "../layouts/main.astro";
 
-const emojis = [
-  "📐",
-  "🚀",
-  "🔩",
-  "🔥",
-  "🦾​",
-  "✨",
-  "💡",
-  "🌍",
-  "💻",
-  "🧪",
-  "🛰",
-  "⚡",
-  "🤖",
-  "👋",
-];
-const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+const heroIcons = ["ruler-2", "rocket", "tool", "flame", "robot", "sparkles", "bulb", "world", "device-laptop", "flask", "satellite", "bolt", "cpu", "mood-smile"];
+const randomIcon = heroIcons[Math.floor(Math.random() * heroIcons.length)];
 ---
 
 <Layout title="Albarino">
@@ -100,7 +86,7 @@ const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
             >
               <span
                 class="flex items-center justify-center w-full h-full bg-white border border-dashed rounded-full dark:bg-neutral-950 border-neutral-300 dark:border-neutral-700"
-                >{randomEmoji}</span
+                ><Icon name={randomIcon} size={32} /></span
               >
             </span>
           </div>

@@ -37,7 +37,7 @@ const { code = "" } = Astro.props;
         const r = await fetch("/api/lost", { method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ message, contact: fd.get("contact"), website: fd.get("website"), code: f.dataset.code }) });
         const j = await r.json().catch(() => ({}));
-        if (r.ok && j.ok) { st.textContent = "✅ Enviado! Muito obrigado. / Sent! Thank you so much."; f.reset(); }
+        if (r.ok && j.ok) { st.textContent = "Enviado! Muito obrigado. / Sent! Thank you so much."; f.reset(); }
         else if (r.status === 429) { st.textContent = "Muitas mensagens. Tenta daqui a pouco. / Too many messages, try again later."; btn.disabled = false; }
         else { st.textContent = "Não consegui enviar. Usa o e-mail abaixo. / Could not send. Please use the e-mail below."; btn.disabled = false; }
       } catch { st.textContent = "Sem ligação. Usa o e-mail abaixo. / No connection. Please use the e-mail below."; btn.disabled = false; }

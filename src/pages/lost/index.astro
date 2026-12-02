@@ -2,7 +2,10 @@
 import PageHeading from "../../components/page-heading.astro";
 import LostContact from "../../components/lost-contact.astro";
 import LostForm from "../../components/lost-form.astro";
+import Icon from "../../components/ui/Icon.astro";
+import { icons } from "../../lib/icons";
 import Layout from "../../layouts/main.astro";
+const itemIcons = ["key","backpack","wallet","device-mobile","headphones","eyeglass","umbrella","camera","bottle","device-laptop","id","package"].filter((n) => n in icons);
 const p = "text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:text-base lg:text-lg";
 ---
 <Layout title="Perdidos e achados · Lost and found" noindex>
@@ -25,7 +28,9 @@ const p = "text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:text-base lg
 
     <!-- 2) resultado -->
     <div id="result" hidden class="mt-8 rounded-xl border border-neutral-300 dark:border-neutral-700 p-5">
-      <p id="r-emoji" class="text-4xl"></p>
+      <div id="r-icon" class="text-neutral-900 dark:text-neutral-100">
+        {itemIcons.map((n) => <span data-ic={n} hidden><Icon name={n} size={40} /></span>)}
+      </div>
       <h2 id="r-name" class="mt-2 text-2xl font-bold text-neutral-900 dark:text-neutral-100"></h2>
       <p id="r-code" class="mt-1 font-mono tracking-widest text-neutral-500"></p>
       <p id="r-note" class={p + " mt-3"}></p>
@@ -61,7 +66,7 @@ const p = "text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:text-base lg
       const r = await fetch("/api/lost/item?c=" + encodeURIComponent(code));
       const j = await r.json();
       if (j.found) {
-        $("r-emoji").textContent = j.emoji; $("r-name").textContent = j.name;
+        const want = (j.icon || "package"); const set = [...document.querySelectorAll<HTMLElement>("#r-icon [data-ic]")]; const hit = set.find((e) => e.dataset.ic === want) || set.find((e) => e.dataset.ic === "package"); set.forEach((e) => (e.hidden = e !== hit)); $("r-name").textContent = j.name;
         $("r-code").textContent = pretty(j.code); $("r-note").textContent = j.note || "";
         $("result").hidden = false; $("step-code").hidden = true;
       } else { $("notfound").hidden = false; }
