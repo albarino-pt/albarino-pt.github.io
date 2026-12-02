@@ -34,7 +34,12 @@ const { title, noindex } = Astro.props;
     <link rel="icon" type="image/x-icon" href="../assets/favicon.svg" />
     <script src="../assets/css/main.css"></script>
 
-    <!-- Umami Analytics -->
+    <!-- Plausible Analytics -->
+    <script
+      defer
+      data-domain="albarino.pt"
+      src="https://analytics.albarinolab.pt/js/script.js"></script>
+    <!-- Umami Analytics (a retirar quando o Plausible estiver confirmado) -->
     <script
       defer
       src="https://umami.albarinolab.pt/script.js"
