@@ -6,7 +6,6 @@ import { icons } from "../../lib/icons";
 import Layout from "../../layouts/main.astro";
 const itemIcons = ["key","backpack","wallet","device-mobile","headphones","eyeglass","umbrella","camera","bottle","device-laptop","id","package"].filter((n) => n in icons);
 const p = "text-sm leading-6 text-gray-600 dark:text-neutral-400 sm:text-base lg:text-lg";
-const lb = "block text-sm font-medium text-neutral-700 dark:text-neutral-300";
 ---
 <Layout title="Perdidos e achados" noindex>
   <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
@@ -37,19 +36,6 @@ const lb = "block text-sm font-medium text-neutral-700 dark:text-neutral-300";
       </p>
     </div>
 
-    <div id="step-code" class="mt-8">
-      <label for="code-input" class={lb}>
-        <span data-l="pt">Escreve o código da etiqueta</span><span data-l="en">Type the code on the label</span>
-      </label>
-      <form id="code-form" class="mt-2 flex gap-2">
-        <input id="code-input" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="9" placeholder="K7M-4QX"
-          class="min-w-0 flex-1 rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 py-3 text-xl font-mono uppercase tracking-widest text-neutral-900 dark:text-neutral-100" />
-        <button type="submit" class="rounded-lg bg-neutral-900 dark:bg-neutral-100 px-5 py-3 text-base font-semibold text-white dark:text-neutral-900">
-          <span data-l="pt">Ver</span><span data-l="en">Go</span>
-        </button>
-      </form>
-      <p class={p + " mt-3"}><span data-l="pt">Ou aponta a câmara ao código QR.</span><span data-l="en">Or scan the QR code.</span></p>
-    </div>
 
     <div id="result" hidden class="mt-8 rounded-xl border border-neutral-300 dark:border-neutral-700 p-5">
       <div id="r-icon" class="text-neutral-900 dark:text-neutral-100">
@@ -127,14 +113,11 @@ const lb = "block text-sm font-medium text-neutral-700 dark:text-neutral-300";
         const hit = set.find((e) => e.dataset.ic === want) || set.find((e) => e.dataset.ic === "package");
         set.forEach((e) => (e.hidden = e !== hit));
         $("r-code").textContent = pretty(j.code); last = j; show(j);
-        $("result").hidden = false; $("step-code").hidden = true;
+        $("result").hidden = false;
       } else { $("notfound").hidden = false; }
     } catch { $("notfound").hidden = false; }
     const u = new URL(location.href); u.searchParams.set("c", code); history.replaceState(null, "", u);
   }
-  const input = $("code-input") as HTMLInputElement;
-  input.addEventListener("input", () => { input.value = pretty(norm(input.value)); });
-  $("code-form").addEventListener("submit", (e) => { e.preventDefault(); lookup(input.value); });
   const c = new URL(location.href).searchParams.get("c");
-  if (c) { input.value = pretty(norm(c)); lookup(c); }
+  if (c) lookup(c);
 </script>
