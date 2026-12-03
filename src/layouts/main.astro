@@ -1,6 +1,7 @@
 ---
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import FloatingButton from "../components/FloatingButton.astro";
 import SquareLines from "../components/square-lines.astro";
 const { title, noindex } = Astro.props;
 ---
@@ -43,10 +44,13 @@ const { title, noindex } = Astro.props;
     <Fragment set:html={import.meta.env.HEADER_INJECT} />
   </head>
 
-  <body class="antialiased bg-white dark:bg-neutral-950 overflow-x-hidden">
+  <body class="antialiased bg-white dark:bg-neutral-950 overflow-x-clip">
     <SquareLines />
-    <Header />
-    <slot />
+    <div id="conteudo" class="flow-root">
+      <Header />
+      <slot />
+      <FloatingButton visivel={!Astro.url.pathname.startsWith("/lost")} />
+    </div>
     <Footer />
     <script src="../assets/js/main.js"></script>
     <Fragment set:html={import.meta.env.FOOTER_INJECT} />

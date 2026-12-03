@@ -1,10 +1,28 @@
 ---
-const footerId = "footer"; // Ensure your footer has this ID
+const { visivel = true } = Astro.props;
+// O botão vive dentro do bloco do conteúdo (ver layouts/main.astro) e usa
+// `position: sticky`: o próprio browser mantém-no a 20 px do fundo do ecrã e
+// pára-o a 20 px acima do rodapé. Sem JavaScript, por isso sem atrasos.
 ---
 
 <style>
+  .kofi-trilho {
+    position: sticky;
+    bottom: 0;
+    height: 0;
+    z-index: 40;
+    pointer-events: none;
+  }
+  /* O espaço de 80 px que antes era margem do rodapé. Fica aqui para se fundir
+     com a margem do conteúdo, como acontecia, e a página não muda de altura. */
+  @media (min-width: 640px) {
+    .kofi-trilho {
+      margin-top: 5rem;
+    }
+  }
+
   .floating-button {
-    position: fixed;
+    position: absolute;
     bottom: 20px;
     left: 20px;
     border-radius: 50%;
@@ -13,7 +31,7 @@ const footerId = "footer"; // Ensure your footer has this ID
     justify-content: center;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
     cursor: pointer;
-    z-index: 40;
+    pointer-events: auto;
     transition: transform 0.2s ease-in-out;
   }
 
@@ -26,41 +44,16 @@ const footerId = "footer"; // Ensure your footer has this ID
   }
 </style>
 
-<div class="floating-button" id="floatingButton" title="Apoia-me">
-  <script
-    type="text/javascript"
-    src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
-  <script type="text/javascript">
-    kofiwidget2.init("Apoia-me no Ko-fi", "#171717", "the_kanlord");
-    kofiwidget2.draw();
-  </script>
+<div class="kofi-trilho">
+  {visivel && (
+  <div class="floating-button" id="floatingButton" title="Apoia-me">
+    <script
+      type="text/javascript"
+      src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
+    <script type="text/javascript">
+      kofiwidget2.init("Apoia-me no Ko-fi", "#171717", "the_kanlord");
+      kofiwidget2.draw();
+    </script>
+  </div>
+  )}
 </div>
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const floatingButton = document.getElementById("floatingButton");
-    const footer = document.getElementById("footer");
-    const observerOptions = {
-      root: null, // Observe the viewport
-      threshold: 0, // Trigger as soon as any part of the footer is visible
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          // Footer is visible, position the button above the footer
-          const footerHeight = footer.getBoundingClientRect().height;
-          console.log(`${footerHeight + 20}px`);
-          floatingButton.style.position = "fixed";
-          floatingButton.style.bottom = `${footerHeight + 20}px`;
-        } else {
-          // Footer is not visible, keep the button fixed
-          floatingButton.style.position = "fixed";
-          floatingButton.style.bottom = "20px";
-        }
-      });
-    }, observerOptions);
-
-    observer.observe(footer);
-  });
-</script>
