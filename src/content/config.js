@@ -14,6 +14,7 @@ const projectsCollection = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		heroImage: z.string(),
+		heroImageDark: z.string().optional(),
 		description: z.string(),
 		dateFormatted: z.string().optional(),
 	}),

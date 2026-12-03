@@ -20,11 +20,20 @@ const { frontmatter } = Astro.props;
       </div>
       {
         frontmatter.heroImage && (
-          <img
-            src={frontmatter.heroImage}
-            alt=""
-            class="rounded-lg mb-6 w-full max-w-2xl mx-auto object-cover"
-          />
+          <>
+            <img
+              src={frontmatter.heroImage}
+              alt=""
+              class={"rounded-lg mb-6 w-full max-w-2xl mx-auto object-cover" + (frontmatter.heroImageDark ? " dark:hidden" : "")}
+            />
+            {frontmatter.heroImageDark && (
+              <img
+                src={frontmatter.heroImageDark}
+                alt=""
+                class="hidden dark:block rounded-lg mb-6 w-full max-w-2xl mx-auto object-cover"
+              />
+            )}
+          </>
         )
       }
       <h1
