@@ -39,11 +39,6 @@ const { title, noindex } = Astro.props;
       defer
       data-domain="albarino.pt"
       src="https://analytics.albarinolab.pt/js/script.js"></script>
-    <!-- Umami Analytics (a retirar quando o Plausible estiver confirmado) -->
-    <script
-      defer
-      src="https://umami.albarinolab.pt/script.js"
-      data-website-id="e6d8a00f-dd39-40d6-8c35-aea0d9e8b166"></script>
 
     <Fragment set:html={import.meta.env.HEADER_INJECT} />
   </head>
