@@ -13,6 +13,11 @@ const { visivel = true } = Astro.props;
     z-index: 40;
     pointer-events: none;
   }
+  /* Espaço mínimo entre o fim do texto e o rodapé: altura do botão (40) + folga (20)
+     + respiro (16). Funde-se com a margem do conteúdo, por isso só cresce onde faltava. */
+  .kofi-com-botao {
+    margin-top: 76px;
+  }
   /* O espaço de 80 px que antes era margem do rodapé. Fica aqui para se fundir
      com a margem do conteúdo, como acontecia, e a página não muda de altura. */
   @media (min-width: 640px) {
@@ -44,7 +49,7 @@ const { visivel = true } = Astro.props;
   }
 </style>
 
-<div class="kofi-trilho">
+<div class:list={["kofi-trilho", visivel && "kofi-com-botao"]}>
   {visivel && (
   <div class="floating-button" id="floatingButton" title="Apoia-me">
     <script
