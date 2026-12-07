@@ -1,45 +1,34 @@
 ---
+import { getCollection } from "astro:content";
 import Button from "../button.astro";
 import PostsLoop from "../posts-loop.astro";
+import Separator from "./separator.astro";
+
+// So mostra a secao se houver uma atualizacao recente (menos de 12 meses).
+// Calculado na compilacao: atualiza-se a cada publicacao do site.
+const posts = await getCollection("updates");
+const maisRecente = Math.max(...posts.map((p) => new Date(p.data.dateFormatted).getTime()));
+const recente = Date.now() - maisRecente < 365 * 24 * 60 * 60 * 1000;
 ---
 
-<section class="max-w-4xl mx-auto px-7 lg:px-0">
-  <h2
-    class="text-2xl font-bold leading-10 tracking-tight text-neutral-900 dark:text-neutral-100"
-  >
-    As minhas atualizações
-  </h2>
-  <p class="mb-6 text-base text-neutral-600 dark:text-neutral-400">
-    Quando não estou a trabalhar num projeto novo, tento manter-te a par de
-    tudo o que me apetece escrever.
-  </p>
-
-  <div class="w-full max-w-4xl mx-auto my-7 xl:px-0">
-    <div
-      class="flex flex-col items-start justify-start md:flex-row md:space-x-7"
-    >
-      <div class="w-full md:w-2/3 space-y-7">
+{
+  recente && (
+    <>
+    <Separator text="Algumas atualizações" />
+    <section class="max-w-4xl mx-auto px-7 lg:px-0">
+      <h2 class="text-2xl font-bold leading-10 tracking-tight text-neutral-900 dark:text-neutral-100">
+        Últimas atualizações
+      </h2>
+      <p class="mb-6 text-base text-neutral-600 dark:text-neutral-400">
+        Novidades sobre o que ando a construir.
+      </p>
+      <div class="w-full max-w-4xl mx-auto my-7 space-y-7 xl:px-0">
         <PostsLoop count="3" />
-
         <div class="flex items-center justify-center w-full py-5">
-          <Button text="Ver tudo o que escrevi" link="/updates" />
+          <Button text="Ver todas as atualizações" link="/updates" />
         </div>
       </div>
-
-      <div class="w-full mt-10 md:w-1/3 md:mt-0">
-        <div
-          class="p-6 border border-dashed rounded-2xl border-neutral-300 dark:border-neutral-600"
-        >
-          <h2
-            class="text-xl font-bold leading-10 tracking-tight text-neutral-900 dark:text-neutral-100"
-          >
-            Obrigado!
-          </h2>
-          <p class="mb-4 text-sm text-neutral-600 dark:text-neutral-400">
-            Estou a melhorar todos os dias! <br />(um dia poderás receber aqui as minhas atualizações por e-mail)
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
+    </>
+  )
+}
