@@ -9,7 +9,7 @@ const emojis = ["📐", "🚀", "🔩", "🔥", "🦾​", "✨", "💡", "🌍"
 
 ---
 
-<Layout title="Albarino">
+<Layout title="Albarino" description="Programador web, maker e bombeiro voluntário em Coimbra. Sites e aplicações à medida, como o Portal do Bombeiro, e projetos de eletrónica e robótica.">
   <div
     class="relative z-20 w-full max-w-4xl mx-auto mt-16 px-7 md:mt-24 lg:mt-32 xl:px-0"
   >
@@ -31,15 +31,17 @@ const emojis = ["📐", "🚀", "🔩", "🔥", "🦾​", "✨", "💡", "🌍"
         <ul
           class="py-2 space-y-[3px] text-sm list-disc list-inside text-neutral-500 dark:text-neutral-400"
         >
-          <li>Emergências médicas</li>
-          <li>Incêndios</li>
-          <li>Situações estranhas</li>
-          <li>Sites</li>
+          <li>Sites e aplicações web à medida</li>
           <li>Alojamento web</li>
           <li>Eletrónica</li>
           <li>Robótica</li>
           <li>e muito mais...</li>
         </ul>
+
+        <div class="flex flex-wrap gap-x-3">
+          <Button text="Trabalho web" link="/web" />
+          <Button text="Projetos de maker" link="/projects" />
+        </div>
 
         <a
           href="https://www.instagram.com/the_kanlord"
@@ -112,6 +114,14 @@ const emojis = ["📐", "🚀", "🔩", "🔥", "🦾​", "✨", "💡", "🌍"
     </div>
   </div>
 
+  <Separator text="Trabalho web" />
+  <Projects
+    heading="Trabalho web"
+    description="Trabalho de desenvolvimento web: aplicações completas, sites de empresas e plataformas para clientes."
+    prefix="w"
+    link="/web"
+    buttonText="Ver os serviços e o portefólio"
+  />
   <Separator text="Vê os meus projetos" />
   <Projects
     heading="Os meus projetos"
@@ -120,14 +130,5 @@ const emojis = ["📐", "🚀", "🔩", "🔥", "🦾​", "✨", "💡", "🌍"
     link="/projects"
     buttonText="Ver todos os projetos"
   />
-  <Separator text="Vê o meu portefólio" />
-  <Projects
-    heading="Portefólio"
-    description="Trabalho de desenvolvimento web: aplicações completas, sites de empresas e plataformas para clientes."
-    prefix="w"
-    link="/portfolio"
-    buttonText="Ver o portefólio completo"
-  />
-  <Separator text="Algumas atualizações" />
   <Updates />
 </Layout>
