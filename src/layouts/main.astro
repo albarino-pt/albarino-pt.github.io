@@ -3,7 +3,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import FloatingButton from "../components/FloatingButton.astro";
 import SquareLines from "../components/square-lines.astro";
-const { title, noindex, description, image, type = "website" } = Astro.props;
+const { title, noindex, description, image, type = "website", schema } = Astro.props;
 const siteName = "Francisco Albarino";
 const defaultDescription =
   "Francisco Albarino, maker, bombeiro voluntário e programador em Coimbra. Projetos de eletrónica, robótica e software para a web.";
@@ -52,6 +52,7 @@ const personSchema = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#0a0a0a" />
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Used to add dark mode right away, adding here prevents any flicker -->

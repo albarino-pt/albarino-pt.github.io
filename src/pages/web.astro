@@ -1,0 +1,96 @@
+---
+import Button from "../components/button.astro";
+import PageHeading from "../components/page-heading.astro";
+import PostsLoop from "../components/projects-loop.astro";
+import Layout from "../layouts/main.astro";
+
+const servicos = [
+  {
+    t: "Sites à medida",
+    d: "Sites rápidos e claros para empresas, associações e profissionais, pensados para telemóvel e para os motores de busca.",
+  },
+  {
+    t: "Aplicações e sistemas de gestão",
+    d: "Plataformas com área de administração, contas de utilizador e dados próprios. Já fiz um sistema de encomendas para um fotógrafo e uma plataforma para um quartel de bombeiros.",
+  },
+  {
+    t: "Alojamento e manutenção",
+    d: "Posso alojar o projeto na minha infraestrutura e tratar das atualizações, para não teres de te preocupar com servidores.",
+  },
+];
+const passos = [
+  ["Conversa", "Percebo o que precisas e para quem é."],
+  ["Proposta", "Recebes o que será feito, o prazo e o preço antes de começar."],
+  ["Desenvolvimento", "Vês uma pré-visualização a funcionar e pedes ajustes durante o trabalho."],
+  ["Publicação", "Publico o projeto e fico disponível para o acompanhar."],
+];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Francisco Albarino · Desenvolvimento web",
+  url: "https://albarino.pt/web",
+  description: "Desenvolvimento de sites e aplicações web à medida, com alojamento e manutenção.",
+  areaServed: { "@type": "Country", name: "Portugal" },
+  address: { "@type": "PostalAddress", addressLocality: "Coimbra", addressCountry: "PT" },
+  founder: { "@type": "Person", name: "Francisco Albarino", url: "https://albarino.pt/" },
+};
+---
+
+<Layout
+  title="Desenvolvimento web em Coimbra"
+  description="Sites e aplicações web à medida, com alojamento e manutenção. Francisco Albarino, programador em Coimbra. Veja os projetos e peça uma proposta."
+  schema={schema}
+>
+  <section class="relative z-20 max-w-2xl mx-auto my-12 px-7 lg:px-0">
+    <h1
+      class="text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-4xl lg:text-5xl"
+    >
+      Desenvolvimento web em Coimbra
+    </h1>
+    <p
+      class="mt-4 text-sm leading-6 text-neutral-600 dark:text-neutral-400 sm:mt-5 sm:leading-7 sm:text-base lg:text-lg lg:leading-8"
+    >
+      Sou o Francisco, programador. Construo sites e aplicações à medida, desde a ideia até à publicação. Fora do trabalho sou bombeiro voluntário e maker, e é daí que vem o gosto por sistemas que funcionam quando é preciso.
+    </p>
+    <Button text="Pedir uma proposta" link="/contact" />
+
+    <h2 class="mt-12 mb-4 text-2xl font-bold dark:text-neutral-200">O que faço</h2>
+    <div class="grid grid-cols-1 gap-4">
+      {
+        servicos.map((s) => (
+          <div class="p-5 border rounded-xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
+            <h3 class="mb-1 text-lg font-semibold text-neutral-900 dark:text-neutral-100">{s.t}</h3>
+            <p class="text-sm leading-6 text-neutral-600 dark:text-neutral-400">{s.d}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h2 class="mt-12 mb-4 text-2xl font-bold dark:text-neutral-200">Como trabalho</h2>
+    <ol class="space-y-3">
+      {
+        passos.map(([t, d], i) => (
+          <li class="flex gap-4">
+            <span class="flex items-center justify-center flex-shrink-0 w-8 h-8 text-sm font-semibold border rounded-full border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300">
+              {i + 1}
+            </span>
+            <p class="text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+              <strong class="text-neutral-900 dark:text-neutral-100">{t}.</strong> {d}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 class="mt-12 mb-4 text-2xl font-bold dark:text-neutral-200">Trabalhos recentes</h2>
+    <div class="grid items-stretch w-full grid-cols-1 gap-7 sm:gap-5 sm:grid-cols-2">
+      <PostsLoop count="999999999" prefix="w" />
+    </div>
+
+    <div class="p-6 mt-12 text-center border rounded-xl border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
+      <p class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Tens um projeto em mente?</p>
+      <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">Conta-me o que precisas e respondo com uma proposta.</p>
+      <Button text="Falar comigo" link="/contact" />
+    </div>
+  </section>
+</Layout>
