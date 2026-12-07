@@ -3,7 +3,32 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import FloatingButton from "../components/FloatingButton.astro";
 import SquareLines from "../components/square-lines.astro";
-const { title, noindex } = Astro.props;
+const { title, noindex, description, image, type = "website" } = Astro.props;
+const siteName = "Francisco Albarino";
+const defaultDescription =
+  "Francisco Albarino, maker, bombeiro voluntário e programador em Coimbra. Projetos de eletrónica, robótica e software para a web.";
+const fullTitle =
+  title === "Albarino"
+    ? "Francisco Albarino · Maker, bombeiro e programador"
+    : `${title} | ${siteName}`;
+const metaDescription = description ?? defaultDescription;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image ?? "/assets/og-image.png", Astro.site).href;
+const isHome = Astro.url.pathname === "/";
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteName,
+  url: "https://albarino.pt/",
+  jobTitle: "Programador e maker",
+  description: defaultDescription,
+  address: { "@type": "PostalAddress", addressLocality: "Coimbra", addressCountry: "PT" },
+  sameAs: [
+    "https://github.com/albarino-pt",
+    "https://www.linkedin.com/in/francisco-albarino/",
+    "https://instagram.com/the_kanlord",
+  ],
+};
 ---
 
 <!doctype html>
@@ -11,8 +36,22 @@ const { title, noindex } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#0a0a0a" />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <!-- Used to add dark mode right away, adding here prevents any flicker -->
@@ -32,7 +71,7 @@ const { title, noindex } = Astro.props;
         border-radius: 1px;
       }
     </style>
-    <link rel="icon" type="image/x-icon" href="../assets/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <script src="../assets/css/main.css"></script>
 
     <!-- Plausible Analytics -->
