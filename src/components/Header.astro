@@ -1,6 +1,13 @@
 ---
 import menus from "../collections/menu.json";
 import Logo from "../components/logo.astro";
+// Página atual sem barra final: "/projects/" -> "/projects". Uma secção fica ativa nas suas subpáginas.
+const atual = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const ativo = (url: string) => {
+  if (url.includes("#") || url.startsWith("http")) return false;
+  const u = url.replace(/\/+$/, "") || "/";
+  return u === "/" ? atual === "/" : atual === u || atual.startsWith(u + "/");
+};
 ---
 
 <!-- This is an invisible div with relative position so that it takes up the height of the menu (because menu is absolute/fixed) -->
@@ -66,7 +73,8 @@ import Logo from "../components/logo.astro";
             return (
               <a
                 href={menu.url}
-                class="relative flex items-center justify-center w-full px-3 py-2 font-medium tracking-wide text-center duration-200 ease-out lg:py-0 lg:mb-0 lg:w-auto hover:text-neutral-900 dark:hover:text-white"
+                aria-current={ativo(menu.url) ? "page" : undefined}
+                class={"relative flex items-center justify-center w-full px-3 py-2 font-medium tracking-wide text-center duration-200 ease-out lg:py-0 lg:mb-0 lg:w-auto hover:text-neutral-900 dark:hover:text-white " + (ativo(menu.url) ? "text-neutral-900 dark:text-white font-semibold underline decoration-2 underline-offset-[10px]" : "")}
               >
                 {menu.name}
               </a>
